@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModaMeta | The Future of Styling</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === BASE STYLES === */
+        html { scroll-behavior: smooth; }
+        body { background-color: #050505; color: #e5e5e5; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        
+        .text-gold {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        /* === HERO === */
+        .video-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; filter: brightness(0.3) grayscale(20%);
+        }
+
+        /* === SCROLL SECTIONS === */
+        .content-row {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Glass Card Style */
+        .glass-card {
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem; border-radius: 1rem;
+            max-width: 500px;
+            border-left: 3px solid #bf953f;
+        }
+
+        /* Image Styling */
+        .feature-img {
+            width: 100%; max-width: 450px; height: 600px;
+            object-fit: cover; border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            filter: grayscale(20%);
+            transition: transform 0.5s;
+        }
+        .feature-img:hover { transform: scale(1.02); filter: grayscale(0%); }
+
+
+        /* === LOGIN SCREEN ANIMATION === */
+        .login-section {
+            height: 100vh;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Moving Background Container */
+        .clothes-track {
+            position: absolute;
+            top: 0; left: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            /* Animation Setup */
+            width: max-content;
+            animation: moveLeftToRight 20s linear infinite;
+            opacity: 0.4; /* Dim background images */
+        }
+
+        .clothing-item {
+            height: 60vh; /* Tall images */
+            width: auto;
+            border-radius: 10px;
+            opacity: 0.8;
+        }
+
+        @keyframes moveLeftToRight {
+            0% { transform: translateX(-50%); } /* Start halfway so we have content */
+            100% { transform: translateX(0%); }
+        }
+
+        /* Overlay to make text readable */
+        .overlay {
+            position: absolute; inset: 0;
+            background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.95) 80%);
+            z-index: 10;
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <video autoplay muted loop playsinline class="video-bg">
+            <source src="https://videos.pexels.com/video-files/3205917/3205917-hd_1920_1080_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="text-center z-10" data-aos="fade-up" data-aos-duration="1500">
+            <h1 class="text-8xl font-medium mb-4">ModaMeta</h1>
+            <p class="text-xl text-gray-300 italic">Curated by Algorithms. <span class="text-gold">Defined by You.</span></p>
+        </div>
+        <div class="absolute bottom-10 animate-bounce text-xs uppercase tracking-[0.3em]">Scroll Down</div>
+    </section>
+
+
+    <section class="content-row bg-[#080808]">
+        <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <div data-aos="fade-right" data-aos-duration="1200">
+                <div class="glass-card">
+                    <span class="text-4xl text-gold mb-2 block">01</span>
+                    <h3 class="text-4xl serif italic mb-4 text-white">Virtual Atelier</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        Digitize your wardrobe instantly. Our AI scans your existing collection to create limitless outfit combinations.
+                    </p>
+                </div>
+            </div>
+
+            <div data-aos="fade-right" data-aos-duration="1200" data-aos-delay="200" class="flex justify-center">
+                <img src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=800" class="feature-img" alt="Fashion Model">
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="content-row bg-[#050505]">
+        <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <div class="order-2 lg:order-1 flex justify-center" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+                <img src="https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=800" class="feature-img" alt="Fashion Model">
+            </div>
+
+            <div class="order-1 lg:order-2" data-aos="fade-left" data-aos-duration="1200">
+                <div class="glass-card" style="border-left:none; border-right:3px solid #bf953f; text-align:right; margin-left:auto;">
+                    <span class="text-4xl text-gold mb-2 block">02</span>
+                    <h3 class="text-4xl serif italic mb-4 text-white">Golden Ratio Fit</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        Precision tailoring for your unique silhouette. We analyze body geometry to recommend cuts that flatter you perfectly.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="content-row bg-[#080808]">
+        <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <div data-aos="fade-up" data-aos-duration="1200">
+                <div class="glass-card">
+                    <span class="text-4xl text-gold mb-2 block">03</span>
+                    <h3 class="text-4xl serif italic mb-4 text-white">Smart Acquisition</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        Identify the missing pieces. Our algorithm scours the globe to find the exact items needed to complete your look.
+                    </p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200" class="flex justify-center">
+                <img src="https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=800" class="feature-img" alt="Fashion Model">
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="login-section">
+        
+        <div class="clothes-track">
+            <img src="https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=600" class="clothing-item">
+            <img src="https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=600" class="clothing-item">
+            <img src="https://images.pexels.com/photos/322207/pexels-photo-322207.jpeg?auto=compress&cs=tinysrgb&w=600" class="clothing-item">
+            <img src="https://images.pexels.com/photos/1126993/pexels-photo-1126993.jpeg?auto=compress&cs=tinysrgb&w=600" class="clothing-item">
+            <img src="https://images.pexels.com/photos/842811/pexels-photo-842811.jpeg?auto=compress&cs=tinysrgb&w=600" class="clothing-item">
+            <img src="https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=600" class="clothing-item">
+            <img src="https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=600" class="clothing-item">
+            <img src="https://images.pexels.com/photos/322207/pexels-photo-322207.jpeg?auto=compress&cs=tinysrgb&w=600" class="clothing-item">
+            <img src="https://images.pexels.com/photos/1126993/pexels-photo-1126993.jpeg?auto=compress&cs=tinysrgb&w=600" class="clothing-item">
+        </div>
+
+        <div class="overlay"></div>
+
+        <div class="relative z-20 text-center" data-aos="zoom-in">
+            <h2 class="text-5xl serif italic mb-8 text-white drop-shadow-lg">Welcome to the Atelier</h2>
+            
+            <a href="index.html" class="inline-block group relative">
+                <div class="absolute -inset-1 bg-gradient-to-r from-[#bf953f] to-[#fbf5b7] rounded-full blur opacity-50 group-hover:opacity-100 transition duration-500"></div>
+                <button class="relative bg-black text-white border border-[#bf953f] px-16 py-6 rounded-full uppercase tracking-[0.3em] font-bold text-sm hover:bg-[#bf953f] hover:text-black transition-all duration-300">
+                    Move Ahead
+                </button>
+            </a>
+            
+            <p class="mt-8 text-[10px] uppercase tracking-widest text-gray-400">Join 10,000+ Stylists</p>
+        </div>
+
+    </section>
+
+    <script>
+        // Init Animation on Scroll
+        AOS.init({
+            offset: 120, // offset (in px) from the original trigger point
+            delay: 0, // values from 0 to 3000, with step 50ms
+            duration: 1000, // values from 0 to 3000, with step 50ms
+            easing: 'ease-out', // default easing for AOS animations
+            mirror: true, // whether elements should animate out while scrolling past them
+        });
+    </script>
+</body>
+</html>

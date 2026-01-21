@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModaMeta | Atelier Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #050505; color: #e5e5e5; font-family: 'Inter', sans-serif; }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        .text-gold {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #0a0a0a;
+            border-right: 1px solid #222;
+            padding: 2rem;
+            position: sticky; top: 0; height: 100vh;
+        }
+
+        .nav-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            color: #888;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: #111; color: #bf953f;
+        }
+
+        /* Main Content */
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .outfit-card {
+            position: relative;
+            border-radius: 12px; overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .outfit-card:hover { transform: translateY(-5px); }
+        .outfit-card img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .outfit-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, black, transparent);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .outfit-card:hover .outfit-overlay { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-grid">
+        
+        <aside class="sidebar hidden md:block">
+            <h2 class="text-2xl serif italic mb-10 text-white">ModaMeta</h2>
+            
+            <nav>
+                <div class="nav-item active">
+                    <i class="fa-solid fa-layer-group"></i> <span>Atelier Feed</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI Stylist</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fa-solid fa-shirt"></i> <span>My Wardrobe</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fa-regular fa-calendar"></i> <span>Calendar</span>
+                </div>
+                <div class="nav-item mt-10">
+                    <i class="fa-solid fa-gear"></i> <span>Settings</span>
+                </div>
+            </nav>
+
+            <div class="absolute bottom-8 left-8 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gray-700 overflow-hidden border border-[#bf953f]">
+                    <img src="https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Profile">
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400">Logged in as</p>
+                    <p class="text-sm font-bold text-white">Stylist #01</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="p-8 overflow-y-auto">
+            
+            <header class="flex justify-between items-end mb-12">
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-[#bf953f] mb-2">Today's Curation</p>
+                    <h1 class="text-4xl serif text-white">Your Daily Rotation</h1>
+                </div>
+                <div class="flex gap-4">
+                    <button class="bg-[#222] text-white px-6 py-3 rounded-full text-xs uppercase tracking-wider hover:bg-[#333]">Filter</button>
+                    <button class="bg-[#bf953f] text-black px-6 py-3 rounded-full text-xs uppercase tracking-wider font-bold hover:bg-white transition">Create New Look</button>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="glass-panel">
+                    <p class="text-gray-400 text-xs uppercase">Wardrobe Value</p>
+                    <p class="text-3xl text-white font-medium mt-2">$12,450</p>
+                </div>
+                <div class="glass-panel">
+                    <p class="text-gray-400 text-xs uppercase">Items Digitized</p>
+                    <p class="text-3xl text-white font-medium mt-2">142</p>
+                </div>
+                <div class="glass-panel">
+                    <p class="text-gray-400 text-xs uppercase">AI Matches</p>
+                    <p class="text-3xl text-white font-medium mt-2">8 New</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl text-white mb-6">Trending For You</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="outfit-card">
+                    <img src="https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Look 1">
+                    <div class="outfit-overlay">
+                        <p class="text-gold text-xs uppercase tracking-widest mb-1">98% Match</p>
+                        <p class="text-white text-lg serif">Urban Minimalist</p>
+                    </div>
+                </div>
+
+                <div class="outfit-card">
+                    <img src="https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Look 2">
+                    <div class="outfit-overlay">
+                        <p class="text-gold text-xs uppercase tracking-widest mb-1">Season: Fall</p>
+                        <p class="text-white text-lg serif">Evening Galore</p>
+                    </div>
+                </div>
+
+                <div class="outfit-card">
+                    <img src="https://images.pexels.com/photos/157675/fashion-men-s-individuality-black-and-white-157675.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Look 3">
+                    <div class="outfit-overlay">
+                        <p class="text-gold text-xs uppercase tracking-widest mb-1">Business Casual</p>
+                        <p class="text-white text-lg serif">Monday Focus</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
